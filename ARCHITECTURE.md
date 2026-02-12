@@ -1,0 +1,1 @@
+Client → Nginx → Gunicorn → Flask

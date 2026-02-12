@@ -1,0 +1,13 @@
+[Unit]
+Description=Gunicorn instance to serve Flask webapp
+After=network.target
+
+[Service]
+User=pi
+Group=www-data
+WorkingDirectory=/home/pi/webapp
+Environment="PATH=/home/pi/webapp/venv/bin"
+ExecStart=/home/pi/webapp/venv/bin/gunicorn --workers 2 --bind 127.0.0.1:5000 app:app
+
+[Install]
+WantedBy=multi-user.target
